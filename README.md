@@ -1,12 +1,18 @@
-# 📊 send-commit-to
+# send-commit-to - Mirror your contribution history from private/work repositories to your GitHub profile
 
-**Mirror your contribution history from private/work repositories to your GitHub profile.**
+<img src="./assets/banner.png" alt="send-commit-to banner" width="100%" style="max-width: 100%; max-height: 600px; object-fit: fill;"/>
+
+
+[![npm package](https://img.shields.io/badge/npm_package-3.0.0--beta1-brightgreen?logo=npm&logoColor=white&style=flat-square)](https://www.npmjs.com/package/@steipete/peekaboo)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffd60a?style=flat-square)](https://opensource.org/licenses/MIT)
+[![node >=18](https://img.shields.io/badge/node-%3E%3D18.0.0-2ea44f?logo=node.js&logoColor=white&style=flat-square)](https://nodejs.org/)
+
 
 Ever worked on private repositories or company projects that don't show up on your GitHub contribution graph? This tool helps you mirror your commit history (dates only, not content) to a repository you control, so your contributions are visible on your profile.
 
 ---
 
-## ✨ How It Works
+## How It Works
 
 1. **Point to a source repository** on your local machine
 2. **Filter by your email** to find your commits
@@ -17,7 +23,7 @@ Ever worked on private repositories or company projects that don't show up on yo
 
 ---
 
-## 📋 Requirements
+## Requirements
 
 - **Node.js** 18.0 or higher
 - **Git** installed and configured globally
@@ -26,52 +32,35 @@ Ever worked on private repositories or company projects that don't show up on yo
   git config --global user.name "Your Name"
   git config --global user.email "your@email.com"
   ```
-
 ---
 
-## 🚀 Quick Start
-
-### 1. Clone or Use as Template
+## Quick Start
 
 ```bash
 # Clone this repository
 git clone https://github.com/yourusername/send-commit-to.git my-contributions
 cd my-contributions
-```
 
-Or click **"Use this template"** on GitHub to create your own copy.
+# Or click **"Use this template"** on GitHub to create your own copy.
 
-### 2. Install Dependencies
-
-```bash
+# Install dependencies
 npm install
-```
 
-### 3. Run the Script
-
-```bash
+# Run the script
 npm start
-```
 
-### 4. Follow the Prompts
+# The script will ask you for:
+# - **Repository path**: Relative or absolute path to your source repository
+# - **Author email**: The email used in commits you want to mirror
+# - **Branch name**: Which branch to get commits from (default: `main`)
 
-The script will ask you for:
-- **Repository path**: Relative or absolute path to your source repository
-- **Author email**: The email used in commits you want to mirror
-- **Branch name**: Which branch to get commits from (default: `main`)
-
-### 5. Push to GitHub
-
-After the script completes:
-
-```bash
+# After the script completes, push to your GitHub repository:
 git remote add origin https://github.com/yourusername/my-contributions.git
 git push -u origin main
 ```
-
 ---
 
-## 🔄 Re-running (Sync New Commits)
+## Re-running (Sync New Commits)
 
 The script saves your configuration automatically. Just run it again to sync new commits:
 
@@ -85,36 +74,16 @@ You'll see options to:
 
 ---
 
-## 🎯 Use Case: Squashed Commits
+## Use Case: Squashed Commits
 
 If your team uses squash merging on `main`, your individual commits might be lost in the history. To preserve your contribution history:
 
 1. Run the script
 2. When asked for branch, enter your **development branch** (e.g., `dev`, `develop`, `feature-branch`)
-3. This captures all your commits before they were squashed
-
+3. This captures all your commits before they were squashed into main
 ---
 
-## 📁 Project Structure
-
-```
-send-commit-to/
-├── bin/
-│   └── cli.js          # Entry point
-├── src/
-│   ├── index.js        # Main application logic
-│   ├── prompts.js      # User interaction
-│   ├── git.js          # Git operations
-│   ├── config.js       # Configuration persistence
-│   └── ui.js           # Terminal UI (ASCII art, progress bars)
-├── foo.txt             # File modified for each commit
-├── package.json
-└── README.md
-```
-
----
-
-## ⚙️ Configuration
+## Configuration
 
 Your settings are automatically saved and include:
 - Source repository path
@@ -130,13 +99,13 @@ Configuration location:
 
 ---
 
-## 📜 License
+## License
 
 MIT License - Feel free to use and modify as needed.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Feel free to open issues or submit pull requests.
 
